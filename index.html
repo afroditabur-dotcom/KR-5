@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер производных</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="stats-bar">
+            <span>Баллы: <b id="total-score">0</b></span>
+            <span>Верно: <b id="stat-correct">0</b></span>
+            <span>Ошибок: <b id="stat-wrong">0</b></span>
+            <span>Серия: <b id="stat-streak">0</b>/5</span>
+        </div>
+
+        <div class="card" id="main-card">
+            <div class="card-header">
+                <span id="level-label">Уровень 1</span>
+                <button id="finish-btn" class="danger-btn">Завершить</button>
+            </div>
+            
+            <div id="math-question" class="math-display"></div>
+
+            <div class="input-group">
+                <input type="text" id="user-input" placeholder="Введите ответ (напр. 30(3x-5)^9)" autocomplete="off">
+                <button id="check-btn" class="primary-btn">Проверить</button>
+            </div>
+
+            <div id="feedback" class="feedback hidden"></div>
+
+            <div id="answer-container" class="hidden">
+                <p>Правильный ответ:</p>
+                <div id="math-answer" class="math-display answer"></div>
+                <button id="next-btn" class="primary-btn">Следующий пример</button>
+            </div>
+        </div>
+
+        <!-- Окно итогов -->
+        <div id="result-screen" class="card hidden">
+            <h2>Результаты теста</h2>
+            <div class="results-grid">
+                <p>Всего баллов: <span id="res-score"></span></p>
+                <p>Правильных ответов: <span id="res-correct"></span></p>
+                <p>Неправильных ответов: <span id="res-wrong"></span></p>
+            </div>
+            <button onclick="location.reload()" class="primary-btn">Начать заново</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
